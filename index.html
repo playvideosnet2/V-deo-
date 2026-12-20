@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Grok Video</title>
+
+<!-- PREVIEW X / TWITTER -->
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="8:14">
+<meta name="twitter:title" content="8:14">
+<meta property="og:description" content="Assistir vídeo">
+<meta name="twitter:description" content="Assistir vídeo">
+<meta property="og:image" content="https://imgur.com/m3q5RGL.png">
+<meta name="twitter:image" content="https://imgur.com/m3q5RGL.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
+
+<style>
+#navbar-iframe,
+.navbar,
+.blogger-click,
+.post-share-buttons,
+.share-buttons,
+.blog-feeds,
+.feed-links,
+.Attribution,
+.header-bar,
+header,
+.header,
+.Header,
+.blog-header,
+[class*="search"],
+[id*="search"],
+[class*="share"],
+[id*="share"] {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    max-height: 0 !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: #ffffff !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: #111111;
+    overflow-x: hidden;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 16px 14px 32px;
+    background: #ffffff;
+    z-index: 999999;
+}
+
+.logo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin: 4px auto 18px;
+    width: fit-content;
+    flex-shrink: 0;
+}
+
+.logo-x {
+    width: 32px;
+    height: 32px;
+    background: #111111;
+    color: #ffffff;
+    border-radius: 7px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.logo-grok-icon {
+    width: 32px;
+    height: 32px;
+    border: 2px solid #111111;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-grok-icon:before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid #111111;
+    border-right: 2px solid #111111;
+    transform: rotate(45deg);
+}
+
+.logo-text {
+    font-size: 24px;
+    font-weight: bold;
+    color: #111111;
+}
+
+.content {
+    width: 100%;
+    max-width: 920px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.video-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1.12;
+    min-height: 550px;
+    max-height: 82vh;
+    background: #000000;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(0,0,0,.18);
+    margin: 0 auto;
+    cursor: pointer;
+    user-select: none;
+}
+
+.video-title {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: rgba(0,0,0,.72);
+    backdrop-filter: blur(6px);
+    color: #ffffff;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 2;
+}
+
+/* BOTÃO DE PLAY AZUL BEBÊ PULSANDO */
+.play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 82px;
+    height: 82px;
+    border: none;
+    border-radius: 50%;
+    background: #89CFF0;
+    box-shadow: 0 10px 28px rgba(137, 207, 240, 0.55), 0 0 0 8px rgba(137, 207, 240, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 4;
+    animation: pulsarPlay 1.6s infinite;
+    transition: background-color 0.18s ease, opacity 0.2s ease;
+}
+
+.play-btn:hover {
+    background: #9ed9f5;
+}
+
+.play-btn.parar-pulso {
+    animation: none;
+    transform: translate(-50%, -50%) scale(0.97);
+}
+
+@keyframes pulsarPlay {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow: 0 10px 28px rgba(137, 207, 240, 0.55), 0 0 0 0 rgba(137, 207, 240, 0.5);
+    }
+    70% {
+        transform: translate(-50%, -50%) scale(1.07);
+        box-shadow: 0 12px 32px rgba(137, 207, 240, 0.7), 0 0 0 18px rgba(137, 207, 240, 0);
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow: 0 10px 28px rgba(137, 207, 240, 0.55), 0 0 0 0 rgba(137, 207, 240, 0);
+    }
+}
+
+/* Triângulo do play */
+.play-triangle {
+    width: 0;
+    height: 0;
+    margin-left: 6px;
+    border-style: solid;
+    border-width: 15px 0 15px 26px;
+    border-color: transparent transparent transparent #0b2533;
+}
+
+/* ANEL DE CARREGAMENTO (2 SEGUNDOS) */
+.loading {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(3px);
+    z-index: 5;
+}
+
+.loading.active {
+    display: flex;
+}
+
+.spinner {
+    width: 54px;
+    height: 54px;
+    border: 4px solid rgba(137, 207, 240, 0.25);
+    border-top-color: #89CFF0;
+    border-radius: 50%;
+    animation: spin 0.75s linear infinite;
+}
+
+.loading-label {
+    color: #ffffff;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+    opacity: 0.9;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* BARRA DE VÍDEO FALSA REALISTA */
+.controls {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 36px 16px 12px;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.92) 0%,
+        rgba(0, 0, 0, 0.62) 60%,
+        transparent 100%
+    );
+    color: #ffffff;
+    z-index: 3;
+}
+
+.progress-wrap {
+    position: relative;
+    width: 100%;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.progress {
+    position: relative;
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.32);
+    border-radius: 999px;
+    overflow: visible;
+}
+
+.buffer-bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 58%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.45);
+    border-radius: 999px;
+}
+
+.bar {
+    position: relative;
+    width: 24%;
+    height: 100%;
+    background: #89CFF0;
+    border-radius: 999px;
+    z-index: 1;
+}
+
+.scrubber {
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #89CFF0;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+}
+
+.controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.controls-left,
+.controls-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.fake-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.92;
+}
+
+.time {
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    color: rgba(255, 255, 255, 0.95);
+    letter-spacing: 0.2px;
+}
+
+.hd-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 5px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 4px;
+    line-height: 1;
+}
+
+/* CONTADOR DISCRETO (OLHINHO + NÚMERO) */
+.views-counter {
+    margin-top: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #777777;
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+}
+
+@media(max-width:520px) {
+    .overlay {
+        padding: 12px 10px 28px;
+    }
+
+    .logo {
+        margin: 2px auto 14px;
+    }
+
+    .video-box {
+        aspect-ratio: 4 / 5.2;
+        min-height: 540px;
+        border-radius: 15px;
+    }
+
+    .play-btn {
+        width: 74px;
+        height: 74px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay" id="grokOverlay">
+
+    <div class="logo">
+        <div class="logo-x">𝕏</div>
+        <div class="logo-grok-icon"></div>
+        <div class="logo-text">Grok</div>
+    </div>
+
+    <main class="content">
+
+        <div class="video-box" id="videoBox" role="button" tabindex="0" aria-label="Reproduzir vídeo">
+
+            <div class="video-title">8:14</div>
+
+            <!-- Botão de Play Azul Bebê -->
+            <button type="button" class="play-btn" id="playBtn" aria-label="Play">
+                <span class="play-triangle"></span>
+            </button>
+
+            <!-- Anel de Carregamento por 2 segundos -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <span class="loading-label">Carregando vídeo...</span>
+            </div>
+
+            <!-- Barra de Vídeo Falsa -->
+            <div class="controls" aria-hidden="true">
+                <div class="progress-wrap">
+                    <div class="progress">
+                        <div class="buffer-bar"></div>
+                        <div class="bar">
+                            <span class="scrubber"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="controls-row">
+                    <div class="controls-left">
+                        <span class="fake-icon">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                        </span>
+
+                        <span class="fake-icon">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+                            </svg>
+                        </span>
+
+                        <div class="time">
+                            <span>1:58</span> / <span>8:14</span>
+                        </div>
+                    </div>
+
+                    <div class="controls-right">
+                        <span class="hd-badge">HD</span>
+                        <span class="fake-icon">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Contador com olhinho -->
+        <div class="views-counter" aria-label="Visualizações">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span id="viewCount">0</span>
+        </div>
+
+    </main>
+</div>
+
+<script>
+const SHOPEE_LINK = "https://s.shopee.com.br/8AYYwTKCIk";
+let redirecionando = false;
+
+function limparElementosDoTema() {
+    const overlay = document.getElementById("grokOverlay");
+    if (!overlay) return;
+
+    const seletoresIndesejados = [
+        "header",
+        "nav",
+        "#navbar-iframe",
+        ".navbar",
+        ".header",
+        ".Header",
+        ".blog-header",
+        ".search",
+        ".Search",
+        "[role='banner']",
+        "[role='search']"
+    ];
+
+    document.querySelectorAll(seletoresIndesejados.join(",")).forEach(el => {
+        if (!overlay.contains(el)) {
+            el.remove();
+        }
+    });
+}
+
+function registrarAcesso() {
+    const countEl = document.getElementById("viewCount");
+    if (!countEl) return;
+
+    try {
+        const chave = "grok_video_visitas_local";
+        const atual = Number(localStorage.getItem(chave) || "0") + 1;
+        localStorage.setItem(chave, String(atual));
+        countEl.textContent = atual.toLocaleString("pt-BR");
+    } catch (_) {
+        countEl.textContent = "-";
+    }
+}
+
+function iniciarCarregamentoERedirecionar() {
+    if (redirecionando) return;
+    redirecionando = true;
+
+    const playBtn = document.getElementById("playBtn");
+    const loading = document.getElementById("loading");
+
+    if (playBtn) {
+        playBtn.classList.add("parar-pulso");
+        playBtn.style.opacity = "0";
+        playBtn.style.pointerEvents = "none";
+    }
+
+    if (loading) {
+        loading.classList.add("active");
+    }
+
+    setTimeout(() => {
+        window.location.replace(SHOPEE_LINK);
+    }, 2000);
+}
+
+window.addEventListener("DOMContentLoaded", function() {
+    limparElementosDoTema();
+    registrarAcesso();
+
+    const videoBox = document.getElementById("videoBox");
+    const playBtn = document.getElementById("playBtn");
+
+    if (playBtn) {
+        playBtn.addEventListener("click", function(e) {
+            e.stopPropagation();
+            iniciarCarregamentoERedirecionar();
+        });
+    }
+
+    if (videoBox) {
+        videoBox.addEventListener("click", function() {
+            iniciarCarregamentoERedirecionar();
+        });
+
+        videoBox.addEventListener("keydown", function(e) {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                iniciarCarregamentoERedirecionar();
+            }
+        });
+    }
+});
+</script>
+
+</body>
+</html>
